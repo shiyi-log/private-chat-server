@@ -31,8 +31,6 @@ import (
 
 // BucketConfig
 // endpoint := "127.0.0.1:9000"
-// accessKeyID := "Q3AM3UQ867SPQQA43P2F"
-// secretAccessKey := "zuf+tfteSlswRu7BJ86wekitnifILbZam1KYY3TG"
 // useSSL := true
 type BucketConfig struct {
 	Documents      string `json:",default=documents"`

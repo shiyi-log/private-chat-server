@@ -1,0 +1,4 @@
+.git
+.env
+teamgramd/bin/server_pkcs1.key
+**/*.key

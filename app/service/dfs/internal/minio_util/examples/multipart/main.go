@@ -36,12 +36,16 @@ type uploadPartsState struct {
 	parts    map[int32]minio.CompletePart
 }
 
-func init() {
+func initMinio() {
+	accessKey, secretKey := os.Getenv("MINIO_KEY"), os.Getenv("MINIO_SECRET")
+	if accessKey == "" || secretKey == "" {
+		panic("MINIO_KEY and MINIO_SECRET are required")
+	}
 	var err error
 	minioCore, err = minio.NewCore(
 		"127.0.0.1:9000",
 		&minio.Options{
-			Creds:  credentials.NewStaticV4("TLXH0OZVP0AKOJAZ8DIT", "9Sw+Xbhc3aWvxQ78rRgUkTQQLLZ24SyelA+B6Rwe", ""),
+			Creds:  credentials.NewStaticV4(accessKey, secretKey, ""),
 			Secure: false,
 		})
 	if err != nil {
@@ -50,15 +54,6 @@ func init() {
 }
 
 func SaveFilePart(creator, fileId int64, filePart int32, b []byte) error {
-	//Endpoint:  http://192.168.2.145:9000  http://127.0.0.1:9000
-	//AccessKey: TLXH0OZVP0AKOJAZ8DIT
-	//SecretKey: 9Sw+Xbhc3aWvxQ78rRgUkTQQLLZ24SyelA+B6Rwe
-
-	//endpoint := "127.0.0.1:9000"
-	//accessKeyID := "Q3AM3UQ867SPQQA43P2F"
-	//secretAccessKey := "zuf+tfteSlswRu7BJ86wekitnifILbZam1KYY3TG"
-	//useSSL := true
-
 	var (
 		err    error
 		bucket = "echat"
@@ -111,6 +106,7 @@ const (
 )
 
 func main() {
+	initMinio()
 	var (
 		err      error
 		bucket   = "echat"

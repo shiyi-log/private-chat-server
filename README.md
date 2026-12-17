@@ -152,3 +152,9 @@ See [specs/roadmap.md](specs/roadmap.md) for community vs. enterprise scope.
 ## Give a Star! ⭐
 
 If this project helps you, consider giving it a star.
+
+## Private runtime configuration
+
+Provide a new RSA private key in PKCS#1 PEM format for each deployment. Keep it outside the checkout, restrict access to the service user and set `TEAMGRAM_RSA_KEY_FILE` to its absolute path for Docker Compose. Compose mounts it read-only at `/app/bin/server_pkcs1.key`. For a native deployment set the gateway and HTTP server `KeyFile` entries to the local path. Update every corresponding `KeyFingerprint` in the active YAML configuration and provision clients with the matching public key before restarting. Do not reuse the old demonstration key.
+
+The multipart upload example expects `MINIO_KEY` and `MINIO_SECRET` in the process environment. Use a separate development bucket and credentials.

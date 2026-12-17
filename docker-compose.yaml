@@ -2,6 +2,13 @@ services:
   teamgram:
     build: .
     container_name: private-chat-teamgram
+    volumes:
+      - type: bind
+        source: ${TEAMGRAM_RSA_KEY_FILE:-./teamgramd/bin/server_pkcs1.key}
+        target: /app/bin/server_pkcs1.key
+        read_only: true
+        bind:
+          create_host_path: false
     restart: always
     environment:
       MYSQL_URI: "${MYSQL_USER:-teamgram}:${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in .env}@tcp(mysql:3306)/${MYSQL_DATABASE:-teamgram}?charset=utf8mb4&parseTime=true"

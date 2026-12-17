@@ -8,10 +8,10 @@ export TEAMGRAM_HOST=${TEAMGRAM_HOST:-"0.0.0.0"}
 export ETCD_URL=${ETCD_URL:-"etcd:2379"}
 export REDIS_HOST=${REDIS_HOST:-"redis:6379"}
 export KAFKA_HOST=${KAFKA_HOST:-"kafka:9092"}
-export MYSQL_URI=${MYSQL_URI:-"teamgram:teamgram@tcp(mysql:3306)/teamgram?charset=utf8mb4"}
+export MYSQL_URI=${MYSQL_URI:?MYSQL_URI is required}
 export MINIO_URI=${MINIO_URI:-"minio:9000"}
-export MINIO_KEY=${MINIO_KEY:-"minio"}
-export MINIO_SECRET=${MINIO_SECRET:-"miniostorage"}
+export MINIO_KEY=${MINIO_KEY:?MINIO_KEY is required}
+export MINIO_SECRET=${MINIO_SECRET:?MINIO_SECRET is required}
 export MINIO_SSL=${MINIO_SSL:-"false"}
 #export MTZ=${MTZ:-"Asia%2FTehran"}
 
